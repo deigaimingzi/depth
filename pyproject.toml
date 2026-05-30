@@ -1,0 +1,25 @@
+[project]
+name = "geotok-bias"
+version = "0.1.0"
+description = "Q-Geo-XYZ geometry-bias training pipeline for MSMU / MSMU-Bench."
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.5.0",
+  "torchvision",
+  "transformers>=4.51.0",
+  "accelerate>=1.2.0",
+  "peft>=0.13.0",
+  "deepspeed>=0.15.0",
+  "datasets>=3.0.0",
+  "qwen-vl-utils",
+  "h5py",
+  "numpy",
+  "pillow",
+  "tqdm",
+  "pyyaml",
+  "openai"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["geotok_bias*"]

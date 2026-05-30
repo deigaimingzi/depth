@@ -1,0 +1,66 @@
+model:
+  base_model: /path/to/Qwen2.5-VL-7B-Instruct
+  attn_implementation: sdpa
+  bf16: true
+  freeze_vision: true
+  gradient_checkpointing: true
+  trust_remote_code: true
+
+data:
+  dataset_root: /path/to/MSMU
+  image_root: null
+  train_split: train
+  test_split: test
+  row_idx_key: null
+  xyz_h5_glob_train: /path/to/msmu_xyz/train/*.h5
+  xyz_h5_glob_test: /path/to/msmu_xyz/test/*.h5
+  max_pixels: 602112
+  min_pixels: 200704
+  max_seq_length: 2048
+  mask_user_tokens: true
+
+qgeo:
+  enabled: true
+  num_layers: 1
+  num_heads: 8
+  mlp_ratio: 2.0
+  init_lambda: 0.0
+  use_conf_bias: true
+  normalize_xyz: true
+
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+train:
+  output_dir: outputs/msmu_qgeo_7b
+  num_train_epochs: 1
+  max_steps: -1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate_lora: 1.0e-5
+  learning_rate_qgeo: 1.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  logging_steps: 10
+  save_steps: 1000
+  dataloader_num_workers: 4
+  seed: 42
+
+eval:
+  pred_path: outputs/msmu_qgeo_7b/msmu_bench_preds.json
+  max_new_tokens: 128
+  temperature: 0.0
+  limit: null
+  sdvlm_eval_dir: /path/to/SD-VLM/evaluation
+  openai_key: ${OPENAI_API_KEY}
